@@ -88,7 +88,7 @@ export function makeHearthCue(config, ctx) {
     const name = String(rec.name || '').trim();
     if (!name) return { ok: false, error: 'Enter a home name.' };
     if (Number(homeLimit.remaining()) <= 0) {
-      return { ok: false, error: 'Home limit reached for this month (up to ' + homeLimit.max + '). Pro removes the limit \u2014 coming soon.' };
+      return { ok: false, error: 'Home limit reached for this month (up to ' + homeLimit.max + '). Pro removes the limit.' };
     }
     const systems = (rec.systems || []).map((id) => ({ id, enabled: true, lastDone: '' }));
     const row = {
@@ -224,7 +224,7 @@ export function makeHearthCue(config, ctx) {
       '<div class="panel narrow">' +
         '<h2>Home maintenance</h2>' +
         '<div class="row between"><p class="muted small" data-x="limits"></p>' +
-        '<button class="ghost" data-x="upgrade">Upgrade to Pro ($12) \u2014 coming soon</button></div>' +
+        '<button class="ghost" data-x="upgrade">Upgrade to Pro ($12)</button></div>' +
       '</div>' +
       '<div class="panel narrow add-form">' +
         '<h3>Add a home</h3>' +
